@@ -1,2 +1,2 @@
-F=require('fs');[f]=F.globSync`/input/*`
-F.writeFileSync('/out'+f.slice(3,-2)+'out',(F.readFileSync(f)+'').match(/.+/g).map((r,i)=>[r.split`\t`[1].replace(/\d+/g,m=>m.padStart(99,0))+'\0',i+1e4,r]).sort().map(x=>x[2]+`\n`).join``)
+F=require('fs'),[f]=F.globSync`/input/*`
+F.writeFileSync('/out'+f.slice(3,-2)+'out',(F.readFileSync(f)+'').match(/.+/g).map((r,i)=>[r.split`\t`[1].replace(/\d+/g,m=>m.padStart(99,0))+'\0',i+1e4,r]).sort().map(x=>x[2]+'\n').join``)
