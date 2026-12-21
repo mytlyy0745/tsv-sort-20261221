@@ -1,0 +1,2 @@
+let{globSync:R,readFileSync:F,writeFileSync:W}=require('fs'),[f]=R('/input/*')
+W(`/output/${f.slice(7,-2)}out`,(F(f)+'').match(/.+/g).map((r,i)=>[r.split('\t')[1].replace(/\d+/g,m=>m.padStart(99,0))+'\0',i+1e4,r]).sort().map(x=>x[2]+'\n').join(''))
